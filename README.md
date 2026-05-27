@@ -1,54 +1,112 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CareerVibe — AI-Powered Trust-Based Hiring Platform
+Welcome to the installation and setup guide for **CareerVibe**, a next-generation Trust-Based Hiring Ecosystem built with the Laravel Framework. This platform facilitates standard job board functionalities and incorporates advanced candidate verification mechanisms, webcam proctoring, AI-driven mock interviews, and verifiable digital credentials.
 
-## My Job Portal Website
+---
 
-Welcome to the README for my job portal website! This Laravel-based platform is designed to facilitate job management for employers and streamline job applications for seekers. With a user-friendly interface, it offers features like job creation, editing, deletion, saving, and applying.
+## 🛠️ Requirements
+Ensure your local development machine has the following pre-installed:
+- **PHP 8.1 or higher**
+- **Composer** (PHP dependency manager)
+- **Node.js & npm**
+- **SQLite** or **MySQL** (SQLite is configured out-of-the-box as a sandbox database)
 
-## Features
-## User Authentication
+---
 
-- Register: Users can create a new account on the platform.
-- Login: Registered users can log in to access personalized features.
-- Logout: Users have the option to log out securely.
+## 🚀 Setup Instructions (Step-by-Step)
 
-## Job Management
+If someone clones this repository in VS Code, they should open their terminal and run the following commands sequentially:
 
--  Create Job: Employers can easily create new job postings.
--  Edit Job: Modify job details to keep information up-to-date.
--  Delete Job: Remove unnecessary job listings.
--  Save Job: Users can bookmark jobs for future reference.
--  Apply for Job: Job seekers can submit applications directly through the platform.
+### 1. Clone & Enter Directory
+```bash
+git clone https://github.com/arshdeep71/job-portal.git
+cd job-portal
+```
 
-## Email Notifications
-Application Confirmation: Users receive an email confirmation after applying for a job.
-
-## Job Search
-
--  Keyword Search: Users can search for jobs using keywords.
--  Name Search: Filter jobs by employer or job title.
--  Location Search: Find jobs based on geographical location.
-
-## Job Tracking
--  My Posted Jobs: Employers can view a list of jobs they have posted.
--  My Applied Jobs: Job seekers can track the jobs they have applied for.
--  Saved Jobs: Users can see a list of jobs they have saved for future reference.
-
-## Additional Features
--  Job Features: Employers can highlight specific features of a job during the creation process.
--  Latest Jobs: A section showcasing the most recent job listings is available on the main page.
-
-## Getting Started
--  Clone the repository.
--  Run composer install to install dependencies.
--  Set up your database configuration in the .env file.
--  Run php artisan migrate to create the necessary database tables.
--  Customize the application as needed.
-
-```javascript
+### 2. Install PHP Dependencies
+```bash
 composer install
 ```
 
-```javascript
-php artisan migrate
+### 3. Install Frontend Assets
+```bash
+npm install
 ```
 
+### 4. Create Environment Configuration
+Copy the default environment template to create your own configuration file:
+- **On Windows (PowerShell)**:
+  ```powershell
+  copy .env.example .env
+  ```
+- **On macOS/Linux (Bash)**:
+  ```bash
+  cp .env.example .env
+  ```
+
+### 5. Generate Application Key
+Generate the platform key to encrypt sessions, cookies, and power our cryptographic signature engines:
+```bash
+php artisan key:generate
+```
+
+### 6. Configure Sandbox Database (SQLite out-of-the-box)
+To make local startup simple without configuring MySQL:
+1. Open your `.env` file in VS Code.
+2. Search for the `DB_` configurations and set them as follows:
+   ```env
+   DB_CONNECTION=sqlite
+   ```
+   *(Ensure to remove or comment out `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` variables to default to SQLite).*
+3. Create a blank local SQLite database file:
+   - **On Windows (PowerShell)**:
+     ```powershell
+     New-Item database/database.sqlite -ItemType File
+     ```
+   - **On macOS/Linux (Bash)**:
+     ```bash
+     touch database/database.sqlite
+     ```
+
+### 7. Run Migrations & Seed Mock Data
+Create all 12 platform tables and seed initial mock jobs, technical MCQ questions, and unlockable achievement badges:
+```bash
+php artisan migrate --seed
+```
+
+### 8. Set Up Storage Symlink
+Link the public storage folder to allow document, GST, and avatar image uploads to render correctly:
+```bash
+php artisan storage:link
+```
+
+### 9. Compile Assets & Start Local Server
+Run both the asset bundler and local Artisan development server:
+1. Start the PHP backend server:
+   ```bash
+   php artisan serve
+   ```
+2. In a separate terminal tab, compile the client assets:
+   ```bash
+   npm run dev
+   ```
+
+Open your browser and navigate to **`http://127.0.0.1:8000`**!
+
+---
+
+## 🛡️ Core Trust Platforms Seeded Credentials
+To log in immediately and test the distinct user workflows:
+
+### 1. Candidate / Applicant Access
+- **Email**: `jane@example.com`
+- **Password**: `password`
+- **What to try**: Go to **Skills Verification**, take a proctored MCQ, trigger screen-switching tab violations, enter a **Cognitive AI explanation**, and view your updated public verified portfolio.
+
+### 2. Recruiter / Company Onboarding Access
+- **Email**: `recruiter@example.com`
+- **Password**: `password`
+- **What to try**: Go to **Verify Company** to upload GST credentials for administrator approval.
+
+### 3. Administrator Access
+- **Email**: `admin@example.com`
+- **Password**: `password`
