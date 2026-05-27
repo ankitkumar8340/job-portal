@@ -21,6 +21,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
+        'image',
+        'designation',
+        'mobile'
     ];
 
     /**
@@ -41,4 +45,46 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    // --- Trust Platform Relationships ---
+
+    public function userSkills()
+    {
+        return $this->hasMany(UserSkill::class);
+    }
+
+    public function testAttempts()
+    {
+        return $this->hasMany(TestAttempt::class);
+    }
+
+    public function companyVerification()
+    {
+        return $this->hasOne(CompanyVerification::class);
+    }
+
+    public function fraudReports()
+    {
+        return $this->hasMany(FraudReport::class);
+    }
+
+    public function badges()
+    {
+        return $this->belongsToMany(Badge::class, 'user_badges')->withPivot('unlocked_at');
+    }
+
+    public function activityLogs()
+    {
+        return $this->hasMany(ActivityLog::class);
+    }
+
+    public function interviews()
+    {
+        return $this->hasMany(Interview::class, 'applicant_id');
+    }
+
+    public function companyInterviews()
+    {
+        return $this->hasMany(Interview::class, 'company_id');
+    }
 }

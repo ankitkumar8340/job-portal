@@ -8,6 +8,10 @@ use App\Http\Controllers\admin\JobTypeController;
 use App\Http\Controllers\admin\UserController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JobsController;
+use App\Http\Controllers\SkillTestController;
+use App\Http\Controllers\CompanyVerificationController;
+use App\Http\Controllers\MockInterviewController;
+use App\Http\Controllers\PublicProfileController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -98,5 +102,25 @@ Route::group(['prefix' => 'account'], function () {
         Route::post('/remove-saved-job',[AccountController::class,'removeSavedJob'])->name('account.removeSavedJob');
         // Change Password
         Route::post('/change-password',[AccountController::class,'changePassword'])->name('account.changePassword');
+
+        // --- Trust Platform Authenticated Routes ---
+        
+        // Skill Testing & Proctoring
+        Route::get('/skills', [SkillTestController::class, 'index'])->name('account.skills');
+        Route::get('/skills/test/{id}', [SkillTestController::class, 'startTest'])->name('skill-test.start');
+        Route::post('/skills/test/log-violation', [SkillTestController::class, 'logViolation'])->name('skill-test.log-violation');
+        Route::post('/skills/test/{id}/submit', [SkillTestController::class, 'submitTest'])->name('skill-test.submit');
+
+        // AI Mock Interviews
+        Route::get('/mock-interviews', [MockInterviewController::class, 'index'])->name('mock-interviews.index');
+        Route::post('/mock-interviews/start', [MockInterviewController::class, 'startInterview'])->name('mock-interviews.start');
+        Route::post('/mock-interviews/submit', [MockInterviewController::class, 'submitAnswers'])->name('mock-interviews.submit');
+
+        // Company Verification
+        Route::get('/company/verify', [CompanyVerificationController::class, 'showVerificationForm'])->name('company.verify');
+        Route::post('/company/verify', [CompanyVerificationController::class, 'submitVerification'])->name('company.verify.submit');
     });
 });
+
+// --- Public Verified Profile Route ---
+Route::get('/u/{id}', [PublicProfileController::class, 'show'])->name('public.profile');

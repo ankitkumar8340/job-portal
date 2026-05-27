@@ -31,6 +31,17 @@
 					<li class="nav-item">
 						<a class="nav-link {{ Request::is('jobs') ? 'light-green' : '' }}" aria-current="page" href="{{ route('jobs') }}">Find Jobs</a>
 					</li>
+                    @if(Auth::check())
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::is('skills*') ? 'light-green' : '' }}" href="{{ route('account.skills') }}">Skills Verification</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::is('mock-interviews*') ? 'light-green' : '' }}" href="{{ route('mock-interviews.index') }}">AI Mock Interviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::is('company/verify*') ? 'light-green' : '' }}" href="{{ route('company.verify') }}">Verify Company</a>
+                        </li>
+                    @endif
 				</ul>
                 @if (!Auth::check())
                     <a class="btn btn-outline-primary me-2" href="{{ route('account.login') }}" type="submit">Login</a>
