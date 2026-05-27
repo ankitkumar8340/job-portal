@@ -59,7 +59,8 @@ class MockInterviewController extends Controller
         ];
 
         // Evaluate submitted answers with the AI Service
-        $evaluation = $this->aiService->analyzeMockInterview($answers);
+        $type = $request->input('type', 'Technical');
+        $evaluation = $this->aiService->analyzeMockInterview($answers, $type);
 
         // Save Mock Interview session details in database
         Interview::create([

@@ -82,6 +82,9 @@
                                                 <div>
                                                     <strong class="fs-6 text-dark">{{ $userSkill->skill->name }}</strong>
                                                     <span class="text-muted d-block small text-xs">Category: {{ $userSkill->skill->category ?? 'General' }}</span>
+                                                    <a href="{{ route('public.profile.credential', [$user->id, $userSkill->skill_id]) }}" target="_blank" class="text-primary small d-block mt-1 font-monospace" style="font-size: 10px; text-decoration: none;">
+                                                        <i class="fa fa-key me-1"></i>View signed W3C portable credential
+                                                    </a>
                                                 </div>
                                                 <span class="badge bg-light text-primary border border-primary px-3 py-2 fs-6">
                                                     Grade Score: {{ $userSkill->verified_score ?? 'N/A' }}%

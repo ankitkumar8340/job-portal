@@ -9,6 +9,7 @@ use App\Models\TestAttempt;
 use App\Models\UserSkill;
 use App\Models\ActivityLog;
 use App\Models\Badge;
+use App\Services\AIService;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
@@ -16,11 +17,13 @@ class SkillTestController extends Controller
 {
     protected $skillRepository;
     protected $proctoringService;
+    protected $aiService;
 
-    public function __construct(SkillRepository $skillRepository, ProctoringService $proctoringService)
+    public function __construct(SkillRepository $skillRepository, ProctoringService $proctoringService, AIService $aiService)
     {
         $this->skillRepository = $skillRepository;
         $this->proctoringService = $proctoringService;
+        $this->aiService = $aiService;
     }
 
     public function index()
@@ -109,7 +112,21 @@ class SkillTestController extends Controller
 
         if ($status === 'completed') {
             // Calculate Trust Score based on proctoring logs (High cheating risk decreases trust)
-            $trustScore = max(10, min(100, 100 - ($riskReport['risk_score'])));
+            $baseTrustScore = max(10, min(100, 100 - ($riskReport['risk_score'])));
+
+            // 1. Next-Gen Feature: Cognitive Explanation Verification Check
+            $explanation = $request->input('cognitive_explanation', '');
+            $cognitiveReport = $this->aiService->verifyCognitiveExplanation($explanation, $attempt->test->skill->name);
+
+            // Deduct trust points if the cognitive check fails
+            $trustScore = $baseTrustScore;
+            $cognitiveResultText = "";
+            if (!$cognitiveReport['passed']) {
+                $trustScore = max(10, $baseTrustScore - 20);
+                $cognitiveResultText = " (Cognitive check failed: " . $cognitiveReport['details'] . ")";
+            } else {
+                $cognitiveResultText = " (Cognitive check passed successfully)";
+            }
 
             // Update user skill verification status
             UserSkill::updateOrCreate(
@@ -126,10 +143,10 @@ class SkillTestController extends Controller
                 ]
             );
 
-            // Log activity
+            // Log activity with comprehensive outcomes
             ActivityLog::create([
                 'user_id' => Auth::id(),
-                'action_text' => "Successfully passed the proctored test for " . $attempt->test->skill->name . " with a score of " . $percentageScore . "%",
+                'action_text' => "Successfully passed the proctored test for " . $attempt->test->skill->name . " with a score of " . $percentageScore . "%" . $cognitiveResultText,
                 'type' => 'skill_verified'
             ]);
 
@@ -140,6 +157,6 @@ class SkillTestController extends Controller
             }
         }
 
-        return redirect()->route('account.skills')->with('success', 'Test completed. Your verified score and proctoring status have been updated in your profile!');
+        return redirect()->route('account.skills')->with('success', 'Test completed. Your verified score, proctoring status, and cognitive validation report have been updated!');
     }
 }

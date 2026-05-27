@@ -31,7 +31,7 @@
 					<li class="nav-item">
 						<a class="nav-link {{ Request::is('jobs') ? 'light-green' : '' }}" aria-current="page" href="{{ route('jobs') }}">Find Jobs</a>
 					</li>
-                    @if(Auth::check())
+                    @if(Auth::check() && Auth::user()->role === 'user')
                         <li class="nav-item">
                             <a class="nav-link {{ Request::is('skills*') ? 'light-green' : '' }}" href="{{ route('account.skills') }}">Skills Verification</a>
                         </li>
@@ -45,14 +45,18 @@
 				</ul>
                 @if (!Auth::check())
                     <a class="btn btn-outline-primary me-2" href="{{ route('account.login') }}" type="submit">Login</a>
+                    <a class="btn btn-primary" href="{{ route('account.createJob') }}" type="submit">Post a Job</a>
                 @else
                     @if(Auth::user()->role == 'admin')
-                        <a class="btn btn-outline-primary me-2" href="{{ route('admin.dashboard') }}" type="submit">Admin</a>
+                        <a class="btn btn-outline-primary me-2" href="{{ route('admin.dashboard') }}" type="submit">Admin Dashboard</a>
                     @endif
 
                     <a class="btn btn-outline-primary me-2" href="{{ route('account.profile') }}" type="submit">Account</a>
+                    
+                    @if(Auth::user()->role === 'user')
+                        <a class="btn btn-primary" href="{{ route('account.createJob') }}" type="submit">Post a Job</a>
+                    @endif
                 @endif
-				    <a class="btn btn-primary" href="{{ route('account.createJob') }}" type="submit">Post a Job</a>
 			</div>
 		</div>
 	</nav>

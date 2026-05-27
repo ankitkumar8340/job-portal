@@ -21,27 +21,40 @@
                     <li class="list-group-item d-flex justify-content-between p-3">
                         <a class="{{ Request::is('account/profile') ? 'light-green' : '' }}" href="{{ route('account.profile') }}">Account Settings</a>
                     </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('account/create-job') ? 'light-green' : '' }}" href="{{ route('account.createJob') }}">Post a Job</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('account/my-jobs') ? 'light-green' : '' }}" href="{{ route('account.myJobs') }}">My Jobs</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('account/my-jobs-applications') ? 'light-green' : '' }}" href="{{ route('account.myJobApplications') }}">Jobs Applied</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('account/saved-jobs') ? 'light-green' : '' }}" href="{{ route('account.savedJobs') }}">Saved Jobs</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('skills*') ? 'light-green' : '' }}" href="{{ route('account.skills') }}">Skills Verification</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('mock-interviews*') ? 'light-green' : '' }}" href="{{ route('mock-interviews.index') }}">AI Mock Interviews</a>
-                    </li>
-                    <li class="list-group-item d-flex justify-content-between align-items-center p-3">
-                        <a class="{{ Request::is('company/verify*') ? 'light-green' : '' }}" href="{{ route('company.verify') }}">Verify Company</a>
-                    </li>
+                    
+                    @if(Auth::user()->role === 'admin')
+                        <!-- Admin Specific Sidebar Menu -->
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('admin/dashboard') ? 'light-green' : '' }}" href="{{ route('admin.dashboard') }}">Admin Dashboard</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('admin/companies*') ? 'light-green' : '' }}" href="{{ route('admin.companies') }}">Verify Companies Queue</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('admin/proctoring*') ? 'light-green' : '' }}" href="{{ route('admin.proctoring') }}">Proctor Infraction Logs</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('admin/fraud*') ? 'light-green' : '' }}" href="{{ route('admin.fraud') }}">Fraud Vetting Reports</a>
+                        </li>
+                    @else
+                        <!-- Simplified Candidate User Sidebar Menu -->
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('account/my-jobs-applications') ? 'light-green' : '' }}" href="{{ route('account.myJobApplications') }}">Jobs Applied</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('account/saved-jobs') ? 'light-green' : '' }}" href="{{ route('account.savedJobs') }}">Saved Jobs</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('skills*') ? 'light-green' : '' }}" href="{{ route('account.skills') }}">Skills Verification</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('mock-interviews*') ? 'light-green' : '' }}" href="{{ route('mock-interviews.index') }}">AI Mock Interviews</a>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center p-3">
+                            <a class="{{ Request::is('company/verify*') ? 'light-green' : '' }}" href="{{ route('company.verify') }}">Verify Company Tax ID</a>
+                        </li>
+                    @endif
+
                     <li class="list-group-item d-flex justify-content-between align-items-center p-3">
                         <a href="{{ route('account.logout') }}">Logout</a>
                     </li>

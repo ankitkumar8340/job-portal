@@ -14,7 +14,36 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-         \App\Models\User::factory(10)->create();
+         // Seed core default accounts
+         \App\Models\User::create([
+             'name' => 'System Administrator',
+             'email' => 'admin@admin.com',
+             'password' => bcrypt('Admin@123'),
+             'role' => 'admin',
+             'mobile' => '1234567890',
+             'designation' => 'System Administrator'
+         ]);
+
+         \App\Models\User::create([
+             'id' => 12, // Match our public route Jane Doe audits
+             'name' => 'Jane Doe',
+             'email' => 'jane@example.com',
+             'password' => bcrypt('password'),
+             'role' => 'user',
+             'mobile' => '9876543210',
+             'designation' => 'Technical Developer / Specialist'
+         ]);
+
+         \App\Models\User::create([
+             'name' => 'Corporate Recruiter',
+             'email' => 'recruiter@example.com',
+             'password' => bcrypt('password'),
+             'role' => 'user',
+             'mobile' => '5551234567',
+             'designation' => 'Head Talent Acquisition'
+         ]);
+
+         \App\Models\User::factory(7)->create();
 
          \App\Models\Category::factory(5)->create();
          \App\Models\JobType::factory(5)->create();

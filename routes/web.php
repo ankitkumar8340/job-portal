@@ -12,6 +12,7 @@ use App\Http\Controllers\SkillTestController;
 use App\Http\Controllers\CompanyVerificationController;
 use App\Http\Controllers\MockInterviewController;
 use App\Http\Controllers\PublicProfileController;
+use App\Http\Controllers\AdminDashboardController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -119,8 +120,18 @@ Route::group(['prefix' => 'account'], function () {
         // Company Verification
         Route::get('/company/verify', [CompanyVerificationController::class, 'showVerificationForm'])->name('company.verify');
         Route::post('/company/verify', [CompanyVerificationController::class, 'submitVerification'])->name('company.verify.submit');
+
+        // --- Admin Dashboard Routes ---
+        Route::get('/admin/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+        Route::get('/admin/companies', [AdminDashboardController::class, 'companies'])->name('admin.companies');
+        Route::post('/admin/companies/{id}/approve', [AdminDashboardController::class, 'approveCompany'])->name('admin.companies.approve');
+        Route::post('/admin/companies/{id}/reject', [AdminDashboardController::class, 'rejectCompany'])->name('admin.companies.reject');
+        Route::get('/admin/proctoring', [AdminDashboardController::class, 'proctoring'])->name('admin.proctoring');
+        Route::get('/admin/fraud', [AdminDashboardController::class, 'fraud'])->name('admin.fraud');
+        Route::post('/admin/fraud/{id}/resolve', [AdminDashboardController::class, 'resolveFraud'])->name('admin.fraud.resolve');
     });
 });
 
 // --- Public Verified Profile Route ---
 Route::get('/u/{id}', [PublicProfileController::class, 'show'])->name('public.profile');
+Route::get('/u/{id}/credential/{skill_id}', [PublicProfileController::class, 'showCredential'])->name('public.profile.credential');

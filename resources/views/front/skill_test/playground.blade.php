@@ -64,6 +64,29 @@
                         </div>
                     @endforeach
 
+                    <!-- Cognitive Verbal/Written Validation Check -->
+                    <div class="card border-0 shadow mb-4">
+                        <div class="card-body p-4">
+                            <h4 class="fs-5 fw-bold mb-2 text-danger">
+                                <i class="fa fa-shield me-2"></i> Cognitive Validation Check
+                            </h4>
+                            <p class="text-muted small mb-3">
+                                <strong>Anti-AI Action:</strong> In at least 30-50 words, verbally explain the core concepts (models, controllers, variables, loops, etc.) or development experiences you have had using this technology. Our dynamic AI verification engine evaluates your syntax density to prevent ChatGPT copy-paste fraud.
+                            </p>
+                            <textarea 
+                                name="cognitive_explanation" 
+                                required 
+                                rows="3" 
+                                class="form-control" 
+                                placeholder="Explain key concepts in your own words..."
+                                oninput="document.getElementById('cog-char-count').innerText = this.value.length"></textarea>
+                            <div class="d-flex justify-content-between mt-2 small text-muted">
+                                <span>Minimum requirement: 40 characters.</span>
+                                <span>Characters: <strong id="cog-char-count" class="text-dark">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="d-grid mt-4">
                         <button type="submit" class="btn btn-primary btn-lg py-3 fw-bold">
                             <i class="fa fa-send me-2"></i> Submit and Complete Proctored Exam
